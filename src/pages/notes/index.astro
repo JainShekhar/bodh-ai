@@ -1,31 +1,38 @@
 ---
-const title = "Bodh AI Courses";
+const noteModules = import.meta.glob('./*.md', { eager: true });
+const notes = Object.values(noteModules).sort(
+  (a: any, b: any) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime()
+);
 ---
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>Notes | Bodh AI</title>
   </head>
   <body style="margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; background: #fafafa;">
     <main style="max-width: 800px; margin: 3rem auto; padding: 0 1.5rem;">
-      <h1 style="margin-bottom: 0.25rem;">Bodh AI Courses</h1>
-      <p style="color: #555; margin-top: 0;">Lectures, slide decks, and study materials.</p>
+      <p><a href="/" style="color: #0b57d0; text-decoration: none;">\u2190 Back to Home</a></p>
+      <h1 style="margin-bottom: 0.25rem;">Notes &amp; Blog</h1>
+      <p style="color: #555; margin-top: 0;">Technical write-ups, derivations, and code examples.</p>
 
-      <h2 style="margin-top: 2.5rem; font-size: 1.25rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 0.5rem;">
-        Modules
-      </h2>
-      <ul style="list-style: none; padding: 0; margin-top: 1rem;">
-        <li style="margin-bottom: 1rem; padding: 1rem; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px;">
-          <a href="/lectures/module-1" style="font-weight: 600; font-size: 1.1rem; color: #0b57d0; text-decoration: none;">
-            Module 1: Foundations →
-          </a>
-          <p style="margin: 0.25rem 0 0; color: #555; font-size: 0.95rem;">
-            Embedded PDF slide deck and download link.
-          </p>
-        </li>
+      <ul style="list-style: none; padding: 0; margin-top: 2rem;">
+        {notes.map((note: any) => (
+          <li style="margin-bottom: 1rem; padding: 1rem; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px;">
+            <a href={note.url} style="font-weight: 600; font-size: 1.1rem; color: #0b57d0; text-decoration: none;">
+              {note.frontmatter.title}
+            </a>
+            <div style="font-size: 0.85rem; color: #777; margin-top: 0.25rem;">
+              {note.frontmatter.date}
+            </div>
+            {note.frontmatter.summary && (
+              <p style="margin: 0.5rem 0 0; color: #555; font-size: 0.95rem;">
+                {note.frontmatter.summary}
+              </p>
+            )}
+          </li>
+        ))}
       </ul>
     </main>
   </body>
 </html>
-
